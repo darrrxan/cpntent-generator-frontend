@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// TEMPORARY: Allow unauthenticated access until Nov 8, 2025
+// This is for personal project prototyping
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============================================================
+    // TEMPORARY OPEN ACCESS (Until Nov 8, 2025)
+    // ============================================================
+    
+    // Allow all operations on all collections until Nov 8, 2025
+    match /{document=**} {
+      allow read, write: if request.time < timestamp.date(2025, 11, 8);
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { Plus, Zap, TrendingUp, Upload, Bell, Play, Download, Eye } from "lucide-react";
+import { Plus, Zap, TrendingUp, Upload, Bell, Play, Download, Eye, Share2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -83,15 +83,28 @@ export function Dashboard({ setActiveTab }: DashboardProps) {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <Button
           size="lg"
           className="h-auto p-6 flex flex-col items-center gap-3"
-          onClick={() => setActiveTab("content-studio")}
+          onClick={() => setActiveTab("scene-builder")}
         >
           <Plus className="w-8 h-8" />
           <div className="text-center">
-            <div className="font-medium">Create New Ad</div>
+            <div className="font-medium">Build Scene by Scene</div>
+            <div className="text-sm opacity-90">Manual scene creation & control</div>
+          </div>
+        </Button>
+
+        <Button
+          size="lg"
+          className="h-auto p-6 flex flex-col items-center gap-3"
+          variant="outline"
+          onClick={() => setActiveTab("content-studio")}
+        >
+          <Zap className="w-8 h-8" />
+          <div className="text-center">
+            <div className="font-medium">Quick Generate</div>
             <div className="text-sm opacity-90">Generate with AI prompts</div>
           </div>
         </Button>
@@ -100,12 +113,25 @@ export function Dashboard({ setActiveTab }: DashboardProps) {
           size="lg"
           variant="outline"
           className="h-auto p-6 flex flex-col items-center gap-3"
-          onClick={() => setActiveTab("datasets")}
+          onClick={() => setActiveTab("my-assets")}
         >
           <Upload className="w-8 h-8" />
           <div className="text-center">
-            <div className="font-medium">Upload Assets</div>
-            <div className="text-sm text-muted-foreground">Brand logos and media</div>
+            <div className="font-medium">My Assets</div>
+            <div className="text-sm text-muted-foreground">Create & manage assets</div>
+          </div>
+        </Button>
+
+        <Button
+          size="lg"
+          variant="outline"
+          className="h-auto p-6 flex flex-col items-center gap-3"
+          onClick={() => setActiveTab("posts")}
+        >
+          <Share2 className="w-8 h-8" />
+          <div className="text-center">
+            <div className="font-medium">Posts</div>
+            <div className="text-sm text-muted-foreground">Share to social media</div>
           </div>
         </Button>
 

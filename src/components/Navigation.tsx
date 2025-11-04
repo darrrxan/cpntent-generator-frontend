@@ -1,4 +1,4 @@
-import { Home, Sparkles, BarChart3, Settings, Upload, Activity, FileText } from "lucide-react";
+import { Home, Sparkles, BarChart3, Settings, Upload, Activity, FileText, Film, Image, Share2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 
@@ -10,6 +10,9 @@ interface NavigationProps {
 export function Navigation({ activeTab, setActiveTab }: NavigationProps) {
   const mainNavItems = [
     { id: "dashboard", label: "Dashboard", icon: Home },
+    { id: "scene-builder", label: "Scene Builder", icon: Film },
+    { id: "my-assets", label: "My Assets", icon: Image },
+    { id: "posts", label: "Posts", icon: Share2 },
     { id: "content-studio", label: "Content Studio", icon: Sparkles },
     { id: "analytics", label: "Analytics", icon: BarChart3 },
   ];
